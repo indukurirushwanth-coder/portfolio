@@ -50,6 +50,14 @@
     rgba(255, 255, 255, 0.03) 100%
   );
 
+  /* Category colours: one hue per area of focus, used across
+     project filters, learning tracks and the skills legend. */
+  --tone-cyan: 103, 232, 249;
+  --tone-blue: 110, 168, 255;
+  --tone-violet: 185, 162, 255;
+  --tone-amber: 248, 212, 119;
+  --tone-emerald: 110, 231, 168;
+
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 24px 60px -28px rgba(0, 0, 0, 0.9);
   --shadow-lg: 0 45px 100px -40px rgba(0, 0, 0, 0.95);
@@ -65,6 +73,14 @@
   --container: 1160px;
   --header-height: 74px;
   --section-space: clamp(5rem, 9vw, 8rem);
+
+  /* Frosted panel recipe — kept in one place so every card matches. */
+  --panel: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.014) 46%,
+    rgba(255, 255, 255, 0.035) 100%
+  );
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);

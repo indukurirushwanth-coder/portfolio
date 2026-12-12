@@ -17,12 +17,36 @@
   text-transform: uppercase;
 }
 
+.eyebrow {
+  gap: 0.5rem;
+}
+
 .eyebrow__line {
   width: 1.9rem;
   height: 1px;
   flex-shrink: 0;
   background: linear-gradient(90deg, var(--blue), var(--violet));
   box-shadow: 0 0 10px rgba(110, 168, 255, 0.5);
+}
+
+/* Small glowing chip around the eyebrow label itself. */
+.eyebrow__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.7rem 0.32rem 0.55rem;
+  border: 1px solid rgba(110, 168, 255, 0.2);
+  border-radius: var(--radius-full);
+  background: rgba(110, 168, 255, 0.06);
+  line-height: 1.4;
+}
+
+.eyebrow__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue-bright);
+  box-shadow: 0 0 9px rgba(110, 168, 255, 0.95);
 }
 
 .section-heading {
@@ -40,9 +64,26 @@
 }
 
 .section-heading__title {
-  font-size: clamp(2rem, 4.2vw, 3.15rem);
-  letter-spacing: -0.045em;
-  line-height: 1.05;
+  font-size: clamp(2.05rem, 4.4vw, 3.35rem);
+  letter-spacing: -0.05em;
+  line-height: 1.03;
+}
+
+/* A muted full stop after the heading turns the title into a landmark. */
+.section-heading__title::after {
+  content: '';
+  display: inline-block;
+  width: 0.32em;
+  height: 0.32em;
+  margin-left: 0.1em;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-bright), var(--violet));
+  box-shadow: 0 0 18px rgba(110, 168, 255, 0.7);
+  vertical-align: 0.12em;
+}
+
+.section-heading--center .section-heading__title::after {
+  display: none;
 }
 
 .section-heading__intro {
@@ -85,24 +126,47 @@
 }
 
 .button--primary {
-  border-color: rgba(255, 255, 255, 0.14);
-  background: var(--gradient-button);
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 46%, #8b5cf6 100%);
   color: #ffffff;
   box-shadow:
-    0 10px 34px -14px rgba(59, 130, 246, 0.75),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    0 12px 36px -12px rgba(79, 113, 246, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+/* Sheen that sweeps across the button on hover. */
+.button--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.35) 48%,
+    transparent 62%
+  );
+  transform: translateX(-120%);
+  transition: transform 700ms var(--ease-out);
+  pointer-events: none;
+}
+
+.button--primary:hover::after {
+  transform: translateX(120%);
 }
 
 .button--primary:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 16px 42px -14px rgba(79, 70, 229, 0.8),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 18px 48px -12px rgba(120, 100, 246, 0.9),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .button--secondary {
   border-color: var(--border-strong);
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(255, 255, 255, 0.045);
   color: var(--text);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -238,8 +302,8 @@
 }
 
 .site-header.is-scrolled {
-  border-bottom-color: var(--border);
-  background: rgba(4, 6, 14, 0.76);
+  border-bottom-color: var(--border-strong);
+  background: rgba(4, 6, 14, 0.72);
   box-shadow: 0 12px 40px -24px rgba(0, 0, 0, 0.9);
   -webkit-backdrop-filter: blur(18px) saturate(145%);
   backdrop-filter: blur(18px) saturate(145%);
@@ -335,18 +399,19 @@
 
 .nav-link.is-active {
   color: var(--text);
+  background: rgba(110, 168, 255, 0.1);
 }
 
 .nav-link.is-active::after {
   content: '';
   position: absolute;
-  bottom: 1px;
+  bottom: 2px;
   left: 50%;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--blue-bright);
-  box-shadow: 0 0 8px rgba(110, 168, 255, 0.9);
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue-bright), var(--violet));
+  box-shadow: 0 0 10px rgba(110, 168, 255, 0.9);
   transform: translateX(-50%);
 }
 
@@ -372,6 +437,17 @@
   border-color: var(--border-accent);
   background: rgba(110, 168, 255, 0.09);
   transform: translateY(-1px);
+}
+
+/* The header CTA stands out as the one live call to action on the bar. */
+.header-cta {
+  border-color: rgba(110, 168, 255, 0.3);
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.18),
+    rgba(139, 92, 246, 0.16)
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .menu-toggle {
@@ -623,7 +699,7 @@ a.social-link:hover {
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 1.35rem;
   align-items: stretch;
 }
 
@@ -637,6 +713,7 @@ a.social-link:hover {
 }
 
 .project-card {
+  --glow-tone: var(--tone-blue);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -650,16 +727,65 @@ a.social-link:hover {
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   transition:
-    transform 280ms var(--ease-out),
-    border-color 280ms var(--ease-standard),
-    box-shadow 280ms var(--ease-out);
+    transform 320ms var(--ease-out),
+    border-color 320ms var(--ease-standard),
+    box-shadow 320ms var(--ease-out);
+}
+
+/* A coloured hairline along the top edge hints at the project status. */
+.project-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(var(--glow-tone), 0.85),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 320ms var(--ease-standard);
+  pointer-events: none;
+}
+
+.project-card--tone-emerald {
+  --glow-tone: var(--tone-emerald);
+}
+
+.project-card--tone-blue {
+  --glow-tone: var(--tone-blue);
+}
+
+.project-card--tone-violet {
+  --glow-tone: var(--tone-violet);
 }
 
 .project-card:hover {
-  border-color: var(--border-strong);
+  border-color: var(--border-accent);
+  transform: translateY(-4px);
+  box-shadow:
+    var(--shadow-lg),
+    0 24px 60px -34px rgba(var(--glow-tone), 0.4);
+}
+
+.project-card:hover::after {
+  opacity: 1;
+}
+
+/* Keep the spotlight tint above the style image but below the text. */
+.project-card.project-card > .project-card__media,
+.project-card.project-card > .project-card__body,
+.project-card.project-card > .project-details {
+  /* .glow-card lifts every direct child; the media image must stay put. */
+  position: static;
+  z-index: auto;
 }
 
 .project-card.is-expanded {
+  transform: none;
   border-color: rgba(110, 168, 255, 0.3);
   box-shadow:
     var(--shadow-lg),
@@ -668,6 +794,7 @@ a.social-link:hover {
 
 .project-card__media {
   position: relative;
+  display: block;
   margin: 0;
   aspect-ratio: 16 / 10;
   overflow: hidden;
@@ -675,15 +802,27 @@ a.social-link:hover {
   background: #070b18;
 }
 
+.project-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 45%,
+    rgba(5, 8, 17, 0.55) 100%
+  );
+  pointer-events: none;
+}
+
 .project-card__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 550ms var(--ease-out);
+  transition: transform 700ms var(--ease-out);
 }
 
 .project-card:hover .project-card__media img {
-  transform: scale(1.025);
+  transform: scale(1.06);
 }
 
 .project-card__body {
@@ -735,13 +874,13 @@ a.social-link:hover {
 }
 
 .tech-list li {
-  padding: 0.26rem 0.5rem;
-  border: 1px solid var(--border);
+  padding: 0.28rem 0.52rem;
+  border: 1px solid rgba(110, 168, 255, 0.14);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.025);
-  color: var(--muted);
+  background: rgba(110, 168, 255, 0.05);
+  color: var(--text-soft);
   font-family: var(--font-mono);
-  font-size: 0.59rem;
+  font-size: 0.6rem;
   letter-spacing: 0.02em;
 }
 
@@ -943,13 +1082,13 @@ a.project-action:hover {
 .skills__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 1rem;
+  gap: 1.1rem;
   margin-top: 1.25rem;
 }
 
 .skill-group {
   height: 100%;
-  padding: 1.3rem;
+  padding: 1.35rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background:
@@ -958,12 +1097,14 @@ a.project-action:hover {
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   transition:
+    transform var(--speed) var(--ease-out),
     border-color var(--speed) var(--ease-standard),
-    background-color var(--speed) var(--ease-standard);
+    box-shadow var(--speed) var(--ease-out);
 }
 
 .skill-group:hover {
   border-color: var(--border-strong);
+  box-shadow: 0 22px 50px -30px rgba(0, 0, 0, 0.9);
 }
 
 .skill-group__head {
@@ -975,13 +1116,18 @@ a.project-action:hover {
 .skill-group__icon {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: rgba(110, 168, 255, 0.055);
+  border: 1px solid rgba(110, 168, 255, 0.28);
+  border-radius: 11px;
+  background:
+    linear-gradient(150deg, rgba(110, 168, 255, 0.18), rgba(139, 92, 246, 0.1)),
+    rgba(255, 255, 255, 0.02);
   color: var(--blue-bright);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 22px -10px rgba(59, 130, 246, 0.9);
 }
 
 .skill-group h3 {
@@ -1015,6 +1161,16 @@ a.project-action:hover {
   font-size: 0.7rem;
   line-height: 1.35;
   cursor: help;
+  transition:
+    border-color var(--speed) var(--ease-standard),
+    background-color var(--speed) var(--ease-standard),
+    color var(--speed) var(--ease-standard);
+}
+
+.skill-chip:hover {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
 }
 
 .skill-chip__dot,
@@ -1079,11 +1235,12 @@ a.project-action:hover {
   flex-wrap: wrap;
   gap: 0.12rem;
   padding: 0.28rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-full);
-  background: rgba(9, 13, 25, 0.6);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: rgba(9, 13, 25, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .filter-group__icon {
@@ -1115,9 +1272,14 @@ a.project-action:hover {
 }
 
 .filter-button.is-active {
-  border-color: rgba(110, 168, 255, 0.18);
-  background: rgba(110, 168, 255, 0.11);
+  border-color: rgba(110, 168, 255, 0.36);
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.26),
+    rgba(139, 92, 246, 0.22)
+  );
   color: var(--text);
+  box-shadow: 0 6px 18px -10px rgba(59, 130, 246, 0.9);
 }
 
 .filter-button__count {

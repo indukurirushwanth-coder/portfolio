@@ -41,10 +41,13 @@ export default function LearningJourney() {
 
             return (
               <Reveal key={track.id} delay={index * 60}>
-                <article className="learning-track">
+                <article className="learning-track glow-card">
                   <div className="learning-track__head">
                     <span className="icon-badge" aria-hidden="true">
                       <Icon size={19} />
+                      <span className="learning-track__index">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
                     </span>
                     <span className="learning-track__status">{track.status}</span>
                   </div>

@@ -1,4 +1,10 @@
-import { ArrowDownRight, ArrowUpRight, Code2, Sparkles } from 'lucide-react'
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Code2,
+  MapPin,
+  Sparkles,
+} from 'lucide-react'
 import { profile } from '../data/profile'
 import SocialLinks from '../components/SocialLinks'
 
@@ -8,14 +14,16 @@ export default function Hero() {
       <div className="container hero__grid">
         <div className="hero__content">
           <p className="hero__eyebrow">
-            <span className="eyebrow__line" aria-hidden="true" />
-            {profile.hero.eyebrow}
+            <span className="hero__eyebrow-chip">
+              <Sparkles size={13} aria-hidden="true" />
+              {profile.hero.eyebrow}
+            </span>
           </p>
 
           <h1 id="hero-title" className="hero__title">
             <span className="hero__title-line">{profile.hero.titleLead}</span>
-            <span className="hero__title-line gradient-text">
-              {profile.hero.titleAccent}
+            <span className="hero__title-line hero__title-line--accent">
+              <span className="gradient-text">{profile.hero.titleAccent}</span>
             </span>
           </h1>
 
@@ -35,6 +43,11 @@ export default function Hero() {
           <div className="hero__connect">
             <span className="hero__connect-label">Find me on</span>
             <SocialLinks socials={profile.socials} />
+            <span className="hero__connect-sep" aria-hidden="true" />
+            <span className="hero__location">
+              <MapPin size={14} aria-hidden="true" />
+              {profile.location}
+            </span>
           </div>
 
           <ul className="focus-list" aria-label="Areas of focus">
@@ -82,12 +95,29 @@ export default function Hero() {
                 <span className="portrait-card__value">{profile.hero.foundation}</span>
               </span>
             </div>
+
+            <span className="code-chip code-chip--one" aria-hidden="true">
+              <span className="code-chip__dots">
+                <i />
+                <i />
+                <i />
+              </span>
+              &lt;build /&gt;
+            </span>
+            <span className="code-chip code-chip--two" aria-hidden="true">
+              git commit -m &quot;learn&quot;
+            </span>
           </div>
 
           <p className="hero__availability">
             <span className="pulse-dot" aria-hidden="true" />
             {profile.availability}
           </p>
+
+          <a className="hero__scroll" href="#about" aria-label="Scroll to about">
+            <span className="hero__scroll-line" aria-hidden="true" />
+            Scroll to explore
+          </a>
         </div>
       </div>
     </section>

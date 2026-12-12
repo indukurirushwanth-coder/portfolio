@@ -12,7 +12,7 @@ export default function ProjectCard({ project, isExpanded, onToggle }) {
 
   return (
     <article
-      className={`project-card ${isExpanded ? 'is-expanded' : ''}`}
+      className={`project-card glow-card project-card--tone-${tone} ${isExpanded ? 'is-expanded' : ''}`}
       aria-labelledby={titleId}
     >
       <figure className="project-card__media">
