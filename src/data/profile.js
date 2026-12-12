@@ -70,11 +70,8 @@ export const profile = {
     },
     {
       label: 'Discord',
-      // Discord profile links do not work when opened in a fresh browser,
-      // so the handle is shown as a copyable value instead of a link.
-      value: 'varma_indukuri',
+      url: 'https://discord.com/users/1404812139830579282',
       icon: 'discord',
-      copyable: true,
     },
   ],
 
