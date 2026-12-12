@@ -118,9 +118,13 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.65rem 0.9rem;
+  gap: 0.6rem 0.75rem;
   margin-top: 2rem;
   animation: hero-in 800ms 320ms var(--ease-out) both;
+}
+
+.hero__connect .socials {
+  gap: 0.4rem;
 }
 
 .hero__connect-label {
@@ -131,18 +135,20 @@
   text-transform: uppercase;
 }
 
-.hero__connect-sep {
-  width: 1px;
-  height: 18px;
-  background: var(--border-strong);
+/* The label sits on its own line above the profiles so the row never
+   wraps awkwardly between link pills. */
+.hero__connect-label {
+  flex-basis: 100%;
 }
 
 .hero__location {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  margin-left: auto;
   color: var(--muted);
   font-size: 0.74rem;
+  white-space: nowrap;
 }
 
 .hero__location svg {
@@ -2229,12 +2235,9 @@ a.footer-email:hover {
     display: none;
   }
 
-  .hero__connect-sep {
-    display: none;
-  }
-
   .hero__location {
     flex-basis: 100%;
+    margin-left: 0;
   }
 
   .section-heading__title::after {

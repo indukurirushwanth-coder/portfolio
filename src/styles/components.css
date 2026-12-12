@@ -615,6 +615,96 @@ a.social-link:hover {
   transform: translateY(-1px);
 }
 
+/* Each brand gets its own tint on hover so the row feels alive. */
+.social-link--instagram {
+  --brand: 236, 72, 153;
+}
+
+.social-link--discord {
+  --brand: 134, 148, 255;
+}
+
+.social-link--github {
+  --brand: 200, 210, 230;
+}
+
+.social-link--linkedin {
+  --brand: 96, 165, 250;
+}
+
+.social-link--instagram svg,
+.social-link--discord svg {
+  color: rgb(var(--brand));
+}
+
+a.social-link[class*='social-link--']:hover {
+  border-color: rgba(var(--brand), 0.45);
+  background: rgba(var(--brand), 0.1);
+}
+
+a.social-link[class*='social-link--']:hover svg {
+  color: rgb(var(--brand));
+}
+
+/* Copyable handle (Discord) ------------------------------------------------ */
+.social-link--copy {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.01em;
+}
+
+.social-link--copy:hover,
+.social-link--copy:focus-visible {
+  border-color: rgba(var(--brand), 0.45);
+  background: rgba(var(--brand), 0.1);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.social-link__handle {
+  max-width: 16ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.social-link__copied {
+  color: var(--green);
+  animation: copy-pop 260ms var(--ease-out) both;
+}
+
+.social-link__status--copy {
+  background: rgba(var(--brand, var(--tone-blue)), 0.14);
+  color: rgb(var(--brand, var(--tone-blue)));
+}
+
+.socials--icons .social-link__copied {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+}
+
+.socials--icons .social-link--copy {
+  position: relative;
+}
+
+/* Briefly turn the copy button green once the handle is on the clipboard. */
+.social-link--copy[data-copied='true'] {
+  border-color: rgba(110, 231, 168, 0.5);
+  background: rgba(110, 231, 168, 0.1);
+}
+
+@keyframes copy-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .social-link__arrow {
   color: var(--faint) !important;
 }

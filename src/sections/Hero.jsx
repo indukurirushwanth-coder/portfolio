@@ -43,7 +43,6 @@ export default function Hero() {
           <div className="hero__connect">
             <span className="hero__connect-label">Find me on</span>
             <SocialLinks socials={profile.socials} />
-            <span className="hero__connect-sep" aria-hidden="true" />
             <span className="hero__location">
               <MapPin size={14} aria-hidden="true" />
               {profile.location}

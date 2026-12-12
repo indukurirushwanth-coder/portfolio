@@ -63,6 +63,19 @@ export const profile = {
       url: 'https://www.linkedin.com/in/rushwanth-varma-a20a1243b',
       icon: 'linkedin',
     },
+    {
+      label: 'Instagram',
+      url: 'https://www.instagram.com/varma_indukuri___/',
+      icon: 'instagram',
+    },
+    {
+      label: 'Discord',
+      // Discord profile links do not work when opened in a fresh browser,
+      // so the handle is shown as a copyable value instead of a link.
+      value: 'varma_indukuri',
+      icon: 'discord',
+      copyable: true,
+    },
   ],
 
   about: {
