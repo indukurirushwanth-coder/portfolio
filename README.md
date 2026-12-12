@@ -1,6 +1,6 @@
 # Rushwanth Varma Indukuri — Portfolio
 
-A dark, responsive personal portfolio built with **React + Vite**, plain CSS, and a small set of Lucide icons. It is designed for software-engineering internships, placements, project showcases, and open-source preparation.
+A dark, responsive personal portfolio built with **React + Vite**, plain CSS, and a small set of Lucide icons. It is designed for software-engineering internships, placements, and project showcases.
 
 ![Portfolio preview](public/images/projects/portfolio-preview.webp)
 
@@ -12,7 +12,7 @@ A dark, responsive personal portfolio built with **React + Vite**, plain CSS, an
 
 - Sticky responsive navigation with a working mobile menu and active-section highlighting
 - Dark futuristic design system with glass cards, gradients, a fine grid, restrained motion, and reduced-motion support
-- Hero, About, Skills, Projects, Open Source, Education, Learning Journey, and Contact sections
+- Hero, About, Skills, Projects, Education, Learning Journey, and Contact sections
 - Six data-driven project cards: ResearchLens AI, ShopX, Prabhas Universe, Restaurant Website, Smart Attend, and this portfolio
 - Project filtering (All / Live / In progress / Concepts) and accessible expandable project details
 - Honest status labels: live projects link to the source and deployment; concepts and unfinished work are labelled
@@ -351,7 +351,7 @@ There are deliberately **no percentages or progress bars**, because those number
 
 In `profile.js`:
 
-- `learning.tracks` controls the four learning cards.
+- `learning.tracks` controls the learning cards.
 - `learning.milestones` controls the “Next milestones” list.
 - `learning.achievements` is intentionally empty. Add only real, verifiable achievements:
 
@@ -364,8 +364,6 @@ achievements: [
   },
 ]
 ```
-
-- `openSource.roadmap` is a plan, not a contribution log. Only add verified open-source contributions when a pull request is actually merged.
 
 ### 9. Page metadata and social preview
 

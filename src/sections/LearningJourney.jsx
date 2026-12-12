@@ -1,10 +1,4 @@
-import {
-  Binary,
-  GitBranch,
-  MonitorSmartphone,
-  Sparkles,
-  Trophy,
-} from 'lucide-react'
+import { Binary, MonitorSmartphone, Sparkles, Trophy } from 'lucide-react'
 import { profile } from '../data/profile'
 import SectionHeading from '../components/SectionHeading'
 import { Reveal } from '../components/Reveal'
@@ -15,7 +9,6 @@ const iconMap = {
   binary: Binary,
   monitor: MonitorSmartphone,
   sparkles: Sparkles,
-  'git-branch': GitBranch,
 }
 
 export default function LearningJourney() {

@@ -4,7 +4,6 @@ import Hero from './sections/Hero'
 import About from './sections/About'
 import Skills from './sections/Skills'
 import Projects from './sections/Projects'
-import OpenSource from './sections/OpenSource'
 import Education from './sections/Education'
 import LearningJourney from './sections/LearningJourney'
 import Contact from './sections/Contact'
@@ -36,7 +35,6 @@ export default function App() {
         <About />
         <Skills />
         <Projects />
-        <OpenSource />
         <Education />
         <LearningJourney />
         <Contact />

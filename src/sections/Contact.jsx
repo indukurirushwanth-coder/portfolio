@@ -204,7 +204,7 @@ export default function Contact() {
               <p className="card-kicker">Good reasons to reach out</p>
               <ul>
                 <li>Internship and placement opportunities</li>
-                <li>Beginner-friendly open-source collaboration</li>
+                <li>Collaboration on a small project or idea</li>
                 <li>Feedback on a project or a shared learning goal</li>
               </ul>
             </div>
