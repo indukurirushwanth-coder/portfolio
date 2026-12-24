@@ -7,6 +7,7 @@ import {
 import { profile } from '../data/profile'
 import SectionHeading from '../components/SectionHeading'
 import { Reveal } from '../components/Reveal'
+import { ScoreMeter } from '../components/ScoreMeter'
 
 const { education } = profile
 const hasPlaceholders = education.entries.some((entry) => entry.placeholder)
@@ -31,8 +32,13 @@ export default function Education() {
         <div className="education__grid">
           <Reveal className="education__main" delay={60}>
             <ol className="education__list">
-              {education.entries.map((entry) => (
-                <li className="education-entry" key={entry.institution}>
+              {education.entries.map((entry, index) => (
+                <Reveal
+                  as="li"
+                  className="education-entry"
+                  key={entry.institution}
+                  delay={index * 90}
+                >
                   <div className="education-entry__marker" aria-hidden="true">
                     <GraduationCap size={20} />
                   </div>
@@ -58,6 +64,11 @@ export default function Education() {
                       }`}
                     >
                       {entry.program}
+                      {entry.specialization && (
+                        <span className="education-card__specialization">
+                          {entry.specialization}
+                        </span>
+                      )}
                     </p>
                     <p className="education-card__location">
                       <MapPin size={15} aria-hidden="true" />
@@ -69,6 +80,18 @@ export default function Education() {
                         {entry.location}
                       </span>
                     </p>
+
+                    {entry.score && (
+                      <ScoreMeter
+                        obtained={entry.score.obtained}
+                        total={entry.score.total}
+                        label={
+                          entry.programPlaceholder
+                            ? 'Percentage'
+                            : `${entry.program} percentage`
+                        }
+                      />
+                    )}
 
                     <div className="education-card__coursework">
                       <p className="card-kicker">Coursework &amp; focus</p>
@@ -95,7 +118,7 @@ export default function Education() {
                       </p>
                     )}
                   </article>
-                </li>
+                </Reveal>
               ))}
             </ol>
 

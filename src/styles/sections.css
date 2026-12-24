@@ -927,14 +927,61 @@
 }
 
 .education-card {
+  position: relative;
   padding: clamp(1.3rem, 3vw, 1.8rem);
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background:
     var(--gradient-card),
     rgba(10, 14, 27, 0.64);
+  transition:
+    border-color var(--speed) var(--ease-standard),
+    transform var(--speed) var(--ease-out),
+    box-shadow var(--speed) var(--ease-standard);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
+}
+
+/* A single accent hairline that draws in when the card reveals. */
+.education-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(110, 168, 255, 0.75),
+    rgba(185, 162, 255, 0.45),
+    transparent
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 900ms var(--ease-out);
+}
+
+.reveal.is-visible .education-card::before {
+  transform: scaleX(1);
+}
+
+.education-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.education-entry:hover .education-entry__marker {
+  border-color: var(--border-accent);
+  box-shadow: 0 0 32px -6px rgba(59, 130, 246, 0.85);
+}
+
+.education-entry__marker {
+  transition:
+    border-color var(--speed) var(--ease-standard),
+    box-shadow var(--speed) var(--ease-standard);
 }
 
 .education-card__period {
@@ -956,6 +1003,13 @@
   font-size: 0.88rem;
 }
 
+.education-card__specialization {
+  display: block;
+  margin-top: 0.16rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
 .education-card__location {
   display: flex;
   align-items: center;
@@ -974,6 +1028,109 @@
   margin-top: 1.15rem;
   padding-top: 1.1rem;
   border-top: 1px solid var(--border);
+}
+
+/* ---------------------------------------------------------------------------
+   SCORE METER — counts up and fills the first time it scrolls into view
+--------------------------------------------------------------------------- */
+.score-meter {
+  margin-top: 1.15rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+}
+
+.score-meter__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.score-meter__head .card-kicker {
+  margin: 0;
+}
+
+.score-meter__value {
+  color: var(--blue-bright);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-meter__track {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.score-meter__fill {
+  position: relative;
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2563eb, var(--blue), var(--violet));
+  box-shadow: 0 0 14px -2px rgba(110, 168, 255, 0.85);
+  transition: width 1200ms var(--ease-out);
+  transition-delay: var(--score-delay, 0ms);
+}
+
+.score-meter.is-visible .score-meter__fill {
+  width: var(--score-value);
+}
+
+/* A soft highlight that travels across the filled bar once it settles. */
+.score-meter__fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 80%
+  );
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+.score-meter.is-visible .score-meter__fill::after {
+  animation: score-sheen 1400ms 900ms var(--ease-out) 1;
+}
+
+.score-meter__marks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.45rem;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes score-sheen {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
 }
 
 .education-card__coursework .card-kicker {

@@ -114,8 +114,8 @@ export const profile = {
     entries: [
       {
         institution: 'NxtWave Institute of Advanced Technology',
-        program: 'B-Tech',
-        specialization: 'Computer Science',
+        program: 'B.Tech',
+        specialization: 'Computer Science & Engineering',
         period: '2025 — 2029',
         location: 'Guntur, India',
         coursework: [
@@ -125,7 +125,7 @@ export const profile = {
         ],
         placeholder: true,
         institutionPlaceholder: false,
-        programPlaceholder: true,
+        programPlaceholder: false,
         periodPlaceholder: false,
         locationPlaceholder: false,
         courseworkPlaceholder: true,
@@ -137,6 +137,7 @@ export const profile = {
         period: 'Completed 2025',
         location: 'Bhimavaram, India',
         coursework: ['Mathematics', 'Physics', 'Chemistry'],
+        score: { obtained: 800, total: 1000 },
         placeholder: false,
         institutionPlaceholder: false,
         programPlaceholder: false,
@@ -151,6 +152,7 @@ export const profile = {
         period: 'Completed',
         location: 'Bhimavaram, India',
         coursework: ['Mathematics', 'Science', 'Social Studies'],
+        score: { obtained: 499, total: 600 },
         placeholder: true,
         institutionPlaceholder: false,
         programPlaceholder: false,
