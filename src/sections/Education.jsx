@@ -8,6 +8,7 @@ import { profile } from '../data/profile'
 import SectionHeading from '../components/SectionHeading'
 import { Reveal } from '../components/Reveal'
 import { ScoreMeter } from '../components/ScoreMeter'
+import { useCardStack } from '../hooks/useCardStack'
 
 const { education } = profile
 const hasPlaceholders = education.entries.some((entry) => entry.placeholder)
@@ -65,6 +66,7 @@ function useActiveStep() {
 
 export default function Education() {
   const { active, itemsRef } = useActiveStep()
+  const { containerRef, cardRefs } = useCardStack(education.entries.length)
 
   return (
     <section
@@ -84,18 +86,18 @@ export default function Education() {
 
         <div className="education__grid">
           <Reveal className="education__main" delay={60}>
-            <ol className="education__list">
+            <ol className="education__stack" ref={containerRef}>
               {education.entries.map((entry, index) => (
-                <Reveal
-                  as="li"
+                <li
                   className={`education-entry ${
                     index === active ? 'is-active' : ''
                   }`.trim()}
                   key={entry.institution}
-                  delay={index * 110}
                   data-step={index}
+                  style={{ '--i': index }}
                   ref={(node) => {
                     itemsRef.current[index] = node
+                    cardRefs.current[index] = node
                   }}
                 >
                   <div className="education-entry__rail" aria-hidden="true">
@@ -171,7 +173,7 @@ export default function Education() {
                       </ul>
                     </div>
                   </article>
-                </Reveal>
+                </li>
               ))}
             </ol>
 
