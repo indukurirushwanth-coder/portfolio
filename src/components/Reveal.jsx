@@ -1,14 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
 
+function assignRef(target, node) {
+  if (!target) return
+  if (typeof target === 'function') target(node)
+  else target.current = node
+}
+
 /**
  * Adds a small entrance animation the first time an element scrolls into view.
  * The CSS itself disables the effect when the visitor prefers reduced motion.
+ *
+ * `ref` is accepted as a regular prop so callers can reach the rendered node.
  */
 export function Reveal({
   as: Tag = 'div',
   className = '',
   delay = 0,
   children,
+  ref,
   ...rest
 }) {
   const elementRef = useRef(null)
@@ -43,7 +52,10 @@ export function Reveal({
 
   return (
     <Tag
-      ref={elementRef}
+      ref={(node) => {
+        elementRef.current = node
+        assignRef(ref, node)
+      }}
       className={`reveal ${isVisible ? 'is-visible' : ''} ${className}`.trim()}
       style={{ '--reveal-delay': `${delay}ms` }}
       {...rest}

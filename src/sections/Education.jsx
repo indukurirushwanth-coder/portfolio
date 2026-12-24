@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import {
   BookOpenCheck,
   GraduationCap,
@@ -12,7 +13,60 @@ import { ScoreMeter } from '../components/ScoreMeter'
 const { education } = profile
 const hasPlaceholders = education.entries.some((entry) => entry.placeholder)
 
+/**
+ * Tracks which education step is highlighted on the timeline.
+ * The highlighted step follows the card nearest the middle of the viewport,
+ * so the line animates as the visitor scrolls past each qualification.
+ */
+function useActiveStep() {
+  const [active, setActive] = useState(0)
+  const itemsRef = useRef([])
+  // The browser fires many entries while scrolling; only the latest matters.
+  const pendingRef = useRef(null)
+  const frameRef = useRef(0)
+
+  useEffect(() => {
+    if (
+      !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return undefined
+    }
+
+    const items = itemsRef.current.filter(Boolean)
+    if (items.length === 0) return undefined
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            pendingRef.current = Number(entry.target.dataset.step)
+          }
+        })
+
+        if (pendingRef.current === null || frameRef.current) return
+
+        frameRef.current = requestAnimationFrame(() => {
+          frameRef.current = 0
+          setActive(pendingRef.current)
+        })
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
+    )
+
+    items.forEach((item) => observer.observe(item))
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frameRef.current)
+    }
+  }, [])
+
+  return { active, itemsRef }
+}
+
 export default function Education() {
+  const { active, itemsRef } = useActiveStep()
+
   return (
     <section
       id="education"
@@ -35,10 +89,20 @@ export default function Education() {
               {education.entries.map((entry, index) => (
                 <Reveal
                   as="li"
-                  className="education-entry"
+                  className={`education-entry ${
+                    index === active ? 'is-active' : ''
+                  }`.trim()}
                   key={entry.institution}
-                  delay={index * 90}
+                  delay={index * 110}
+                  data-step={index}
+                  ref={(node) => {
+                    itemsRef.current[index] = node
+                  }}
                 >
+                  <div className="education-entry__rail" aria-hidden="true">
+                    <span className="education-entry__dot" />
+                  </div>
+
                   <div className="education-entry__marker" aria-hidden="true">
                     <GraduationCap size={20} />
                   </div>
