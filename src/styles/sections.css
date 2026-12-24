@@ -1213,33 +1213,6 @@
   margin-bottom: 0.55rem;
 }
 
-.edit-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.4rem;
-  margin-top: 1rem;
-  padding: 0.55rem 0.7rem;
-  border: 1px dashed rgba(248, 212, 119, 0.24);
-  border-radius: 8px;
-  background: rgba(248, 212, 119, 0.045);
-  color: var(--amber);
-  font-size: 0.68rem;
-  line-height: 1.6;
-}
-
-.edit-note svg {
-  flex-shrink: 0;
-  margin-top: 0.15rem;
-}
-
-.edit-note span {
-  min-width: 0;
-}
-
-.edit-note code {
-  white-space: nowrap;
-}
-
 .education__footnote {
   margin-top: 0.9rem;
   padding-left: calc(44px + 1rem);

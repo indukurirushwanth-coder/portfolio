@@ -3,7 +3,6 @@ import {
   BookOpenCheck,
   GraduationCap,
   MapPin,
-  PencilLine,
 } from 'lucide-react'
 import { profile } from '../data/profile'
 import SectionHeading from '../components/SectionHeading'
@@ -171,16 +170,6 @@ export default function Education() {
                         ))}
                       </ul>
                     </div>
-
-                    {entry.placeholder && (
-                      <p className="edit-note">
-                        <PencilLine size={14} aria-hidden="true" />
-                        <span>
-                          Some details are still placeholders — update them in{' '}
-                          <code>src/data/profile.js</code>.
-                        </span>
-                      </p>
-                    )}
                   </article>
                 </Reveal>
               ))}
