@@ -943,10 +943,53 @@
     /* The card that is being covered shrinks back and fades. */
     .education-entry .education-card {
       transform-origin: top center;
-      transition: transform 90ms linear, filter 90ms linear;
+      transition: transform 90ms linear;
       transform: scale(calc(1 - var(--step, 0) * 0.035));
-      filter: brightness(calc(1 - var(--step, 0) * 0.35))
-        saturate(calc(1 - var(--step, 0) * 0.2));
+    }
+
+    /* A dark overlay sweeps down over the covered card as the next one lands.
+       It starts as a soft shadow at the top edge and grows to cover the card,
+       so the step clearly reads as pushed into the past. */
+    .education-entry .education-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: inherit;
+      background: linear-gradient(
+        180deg,
+        rgba(4, 6, 14, 0.92) 0%,
+        rgba(5, 8, 19, 0.82) 45%,
+        rgba(7, 11, 24, 0.7) 100%
+      );
+      pointer-events: none;
+      opacity: calc(var(--step, 0));
+      /* --step stretches the shade from the top edge down over the card. */
+      transform: scaleY(calc(var(--step, 0) * 1));
+      transform-origin: top center;
+      transition: none;
+    }
+
+    /* A bright edge marks the leading side of the shade. */
+    .education-entry .education-card::before {
+      z-index: 4;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(110, 168, 255, 0.75),
+        rgba(185, 162, 255, 0.6),
+        transparent
+      );
+      opacity: calc(var(--step, 0) * 0.9);
+      transform: scaleX(1);
+      box-shadow: 0 4px 18px rgba(110, 168, 255, calc(var(--step, 0) * 0.35));
+    }
+
+    /* Content sinks under the shade rather than staying bright. */
+    .education-entry .education-card > * {
+      opacity: calc(1 - var(--step, 0) * 0.55);
+      transition: opacity 90ms linear;
     }
 
     /* Its marker and rail fade with it so the covered step reads as past. */
