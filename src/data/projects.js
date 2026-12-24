@@ -157,8 +157,8 @@ export const projects = [
     ],
   },
   {
-    id: 'podpulse',
-    title: 'PodPulse',
+    id: 'pulse-studio',
+    title: 'PulseStudio',
     tagline: 'A personal podcast companion, generated on demand.',
     description:
       'A deployed web app for turning any topic into a personal podcast: generate audio content, customise it, and listen — built with Base44.',
@@ -166,16 +166,16 @@ export const projects = [
     statusLabel: 'Live · built with Base44',
     year: '2026',
     featured: false,
-    image: '/images/projects/podpulse.webp',
+    image: '/images/projects/pulse-studio.webp',
     imageAlt:
-      'Screenshot of the PodPulse sign-in screen, showing the PodPulse logo and welcome message',
+      'PulseStudio cover: a gradient app icon, the PulseStudio wordmark and an audio waveform on a dark background',
     technologies: ['Base44', 'AI app builder'],
     repoUrl: '',
     liveUrl: 'https://inventive-pod-pulse-flow.base44.app/',
     problem:
       'Turning an idea into listenable audio normally means research, scripting, recording, and editing. That is a lot of friction for someone who just wants to hear a focused explanation of a topic.',
     solution:
-      'PodPulse is a personal podcast companion: pick a topic, generate audio content about it, adjust the result, and listen in the browser.',
+      'PulseStudio is a personal podcast companion: pick a topic, generate audio content about it, adjust the result, and listen in the browser.',
     currentStatus:
       'Live on Base44. The site opens on a sign-in screen; create an account to try it. There is no public repository yet.',
     lessons:
