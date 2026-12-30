@@ -17,6 +17,36 @@ export const projectFilters = [
 
 export const projects = [
   {
+    id: 'print-x',
+    title: 'Print-X',
+    tagline: 'Send documents to a local print shop, without leaving your browser.',
+    description:
+      'A deployed Next.js app that connects customers with nearby print shops: find a shop, upload documents with print options, and track the order — while shop owners receive it in a dashboard with a QR code for their counter.',
+    status: 'live',
+    statusLabel: 'Live · Next.js app',
+    year: '2026',
+    featured: false,
+    image: '/images/projects/print-x.webp',
+    imageAlt:
+      'Screenshot of the Print-X landing page, with its Customer and Shop Owner portal cards on a light background',
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'Render'],
+    repoUrl: '',
+    liveUrl: 'https://print-x-26sf.onrender.com',
+    problem:
+      'Getting a document printed normally means carrying a drive to the shop, emailing files to an unknown address, or queuing to hand over a phone. Customers want to send the file ahead and know it is only seen by the shop they chose.',
+    solution:
+      'One backend with two separate portals. Customers find nearby shops, upload documents in the browser with their print options, and track the order live. Shop owners register their shop, get a QR code for the counter, and receive orders in a dashboard where they manage printing, prices, and how long documents are kept.',
+    currentStatus:
+      'Live on Render. The landing page is public; the customer and shop owner portals require an account, so create one to explore either side. The first request can take a few seconds while Render’s free tier wakes the service.',
+    lessons:
+      'Keeping two audiences on one data model — a customer and a shop owner need very different views — and treating uploaded documents as sensitive by default, with scoped access and automatic deletion.',
+    nextSteps: [
+      'Publish the repository',
+      'Add a read-only demo account for each portal',
+      'Try a guest upload flow that does not require an account',
+    ],
+  },
+  {
     id: 'researchlens-ai',
     title: 'ResearchLens AI',
     tagline: 'Grounded answers across multiple papers.',
